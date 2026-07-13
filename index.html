@@ -5,222 +5,401 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Naomie Bambara — Project Portfolio</title>
 <meta name="description" content="An interactive portfolio of business projects: international finance, strategic management, global marketing, managerial finance, and more.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238E2C3B'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23FAF9F5' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFF1F6'/%3E%3Cg transform='translate(16 14) scale(.42)' fill='%23D6247F'%3E%3Cpath d='M0 4 C-14 -10 -30 -6 -26 6 C-23 16 -8 14 0 4 Z'/%3E%3Cpath d='M0 4 C14 -10 30 -6 26 6 C23 16 8 14 0 4 Z'/%3E%3Cpath d='M-4 8 C-10 18 -12 24 -8 29 C-5 26 -2 18 0 10 Z' opacity='.85'/%3E%3Cpath d='M4 8 C10 18 12 24 8 29 C5 26 2 18 0 10 Z' opacity='.85'/%3E%3Crect x='-5' y='0' width='10' height='9' rx='3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,800;1,6..96,400;1,6..96,600&family=Figtree:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Ms+Madi&display=swap" rel="stylesheet">
 <style>
   /* ============================================================
-     DESIGN TOKENS
+     DESIGN TOKENS — the atelier · fuchsia · cherry · noir · pearl
      ============================================================ */
   :root{
-    --paper:#E9E8E2;        /* page background — cool light greige */
-    --card:#FAF9F5;         /* card surface */
-    --card-hi:#FFFFFF;
-    --ink:#1B1A19;          /* primary text */
-    --ink-2:#605E58;        /* muted text */
-    --ink-3:#8C897F;        /* faint text */
-    --line:#D6D4CC;         /* hairline */
-    --line-2:#C6C4BA;
-    --accent:#8E2C3B;       /* deep cardinal */
-    --accent-2:#A9333F;
-    --accent-tint:rgba(142,44,59,.07);
-    --focus:#1C5C86;
+    --paper:#FFF5F8;
+    --paper-2:#FFEAF2;
+    --pearl:#FFFDFE;
+    --ink:#241320;
+    --ink-2:#6E4258;
+    --ink-3:#A2798D;
+    --line:#F4CFDE;
+    --line-2:#E9AFC8;
 
-    --serif:'Fraunces',Georgia,'Times New Roman',serif;
-    --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --fuchsia:#D6247F;
+    --fuchsia-d:#A3125F;
+    --cherry:#C92B4C;
+    --cherry-d:#9E1B37;
+    --ballet:#F9CFE0;
+    --champagne:#D9A05B;
+
+    --grid:rgba(214,36,127,.055);
+    --focus:#8A1D53;
+
+    --disp:'Bodoni Moda',Didot,'Playfair Display',Georgia,serif;
+    --sans:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --hand:'Ms Madi',cursive;
 
     --wrap:1180px;
     --pad:clamp(20px,5vw,56px);
-    --r:5px;
+    --r:14px;
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
     font-family:var(--sans);
-    background:var(--paper);
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      var(--paper);
+    background-size:34px 34px, 34px 34px, auto;
     color:var(--ink);
     line-height:1.55;
     font-size:16px;
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
+    overflow-x:hidden;
   }
   a{color:inherit;text-decoration:none}
-  ::selection{background:var(--accent);color:#fff}
-  :focus-visible{outline:2.5px solid var(--focus);outline-offset:3px;border-radius:3px}
+  ::selection{background:var(--fuchsia);color:#fff}
+  :focus-visible{outline:2.5px solid var(--focus);outline-offset:3px;border-radius:6px}
 
   .wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-  .mono{font-family:var(--mono);letter-spacing:.02em}
+  .mono{font-family:var(--mono)}
 
   /* ============================================================
-     STICKY COMMAND BAR
+     NOIR COMMAND BAR + FILTER PANEL
      ============================================================ */
-  .cmd{position:sticky;top:0;z-index:50;background:rgba(233,232,226,.86);
-    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
-    border-bottom:1px solid var(--line)}
+  .cmd{position:sticky;top:0;z-index:60;background:rgba(36,19,32,.93);
+    backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid rgba(255,246,250,.12);color:#FFF3F8}
   .cmd-top{display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding-top:13px;padding-bottom:13px}
-  .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
-  .brand-mark{font-family:var(--serif);font-weight:600;font-size:1.06rem;letter-spacing:-.01em;white-space:nowrap}
-  .brand-sub{font-family:var(--mono);font-size:.66rem;color:var(--ink-3);
-    text-transform:uppercase;letter-spacing:.12em;white-space:nowrap}
+    padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-bow{width:24px;height:17px;color:var(--fuchsia);flex:none}
+  .brand-mark{font-family:var(--disp);font-weight:600;font-size:1.08rem;letter-spacing:.01em;white-space:nowrap}
+  .brand-sub{font-family:var(--mono);font-size:.62rem;color:rgba(255,246,250,.55);
+    text-transform:uppercase;letter-spacing:.18em;white-space:nowrap}
   .gh{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);
-    font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);
-    border:1px solid var(--line-2);border-radius:100px;padding:6px 13px;
-    transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
-  .gh:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#FFF3F8;
+    border:1px solid rgba(255,246,250,.35);border-radius:100px;padding:6px 13px;
+    transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+  .gh:hover{background:var(--fuchsia);border-color:var(--fuchsia);color:#fff}
   .gh svg{width:14px;height:14px;fill:currentColor}
 
-  .cmd-tools{display:flex;align-items:center;gap:14px;padding-bottom:13px}
-  .search{position:relative;flex:1 1 240px;min-width:0}
-  .search input{width:100%;font-family:var(--sans);font-size:.92rem;color:var(--ink);
-    background:var(--card-hi);border:1px solid var(--line-2);border-radius:100px;
-    padding:9px 38px 9px 38px;transition:border-color .2s,box-shadow .2s}
-  .search input::placeholder{color:var(--ink-3)}
-  .search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+  .cmd-tools{display:flex;align-items:center;gap:12px;padding-bottom:12px}
+  .search{position:relative;flex:1 1 230px;min-width:0}
+  .search input{width:100%;font-family:var(--sans);font-size:.92rem;color:#FFF3F8;
+    background:rgba(255,246,250,.09);border:1px solid rgba(255,246,250,.28);border-radius:100px;
+    padding:9px 38px 9px 38px;transition:border-color .25s,box-shadow .25s,background .25s}
+  .search input::placeholder{color:rgba(255,243,248,.5)}
+  .search input:focus{outline:none;border-color:var(--fuchsia);background:rgba(255,246,250,.14);
+    box-shadow:0 0 0 4px rgba(214,36,127,.25)}
   .search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);
-    width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:2;pointer-events:none}
+    width:15px;height:15px;stroke:rgba(255,243,248,.6);fill:none;stroke-width:2;pointer-events:none}
   .search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);
-    border:none;background:none;cursor:pointer;color:var(--ink-3);font-size:1.1rem;
+    border:none;background:none;cursor:pointer;color:rgba(255,243,248,.6);font-size:1.1rem;
     line-height:1;padding:4px 8px;border-radius:50%;display:none}
-  .search .clear:hover{color:var(--ink);background:var(--line)}
+  .search .clear:hover{color:#fff;background:rgba(255,246,250,.15)}
   .search.has-text .clear{display:block}
+
+  .fbtn{position:relative;display:inline-flex;align-items:center;gap:8px;flex:none;
+    font-family:var(--mono);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+    color:#FFF3F8;background:rgba(255,246,250,.09);border:1px solid rgba(255,246,250,.35);
+    border-radius:100px;padding:8px 15px;cursor:pointer;
+    transition:background .22s,border-color .22s,color .22s}
+  .fbtn:hover{border-color:var(--ballet)}
+  .fbtn[aria-expanded="true"]{background:var(--fuchsia);border-color:var(--fuchsia)}
+  .fbtn .caret{transition:transform .25s}
+  .fbtn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+  .fbadge{display:none;min-width:18px;height:18px;border-radius:9px;background:var(--ballet);
+    color:var(--cherry-d);font-size:.62rem;line-height:18px;text-align:center;padding:0 5px}
+  .fbadge.on{display:inline-block}
 
   .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0;flex:0 1 auto}
   .chips::-webkit-scrollbar{display:none}
-  .chip{font-family:var(--mono);font-size:.71rem;letter-spacing:.04em;white-space:nowrap;
-    color:var(--ink-2);background:transparent;border:1px solid var(--line-2);
+  .chip{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;white-space:nowrap;
+    color:#FFE9F2;background:transparent;border:1px solid rgba(255,246,250,.35);
     border-radius:100px;padding:6px 13px;cursor:pointer;
-    transition:background .18s,color .18s,border-color .18s}
-  .chip:hover{border-color:var(--ink);color:var(--ink)}
-  .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    transition:background .22s,color .22s,border-color .22s,transform .22s}
+  .chip:hover{border-color:var(--ballet);color:#fff;transform:translateY(-1px)}
+  .chip[aria-pressed="true"]{background:var(--fuchsia);color:#fff;border-color:var(--fuchsia)}
+
+  .fpanel{display:none;border-top:1px dashed rgba(255,246,250,.22)}
+  .fpanel.open{display:block}
+  .fpanel-in{max-height:min(58vh,470px);overflow-y:auto;padding-top:14px;padding-bottom:16px}
+  .fpanel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:8px 16px;margin-bottom:4px}
+  .fcount{font-family:var(--disp);font-style:italic;font-size:.95rem;color:var(--ballet)}
+  .fclear{font-family:var(--mono);font-size:.66rem;font-weight:700;text-transform:uppercase;
+    letter-spacing:.1em;color:#FFF3F8;background:none;border:none;cursor:pointer;
+    border-bottom:1px solid rgba(255,246,250,.4);padding:2px 0}
+  .fclear:hover{color:var(--ballet);border-color:var(--ballet)}
+  .fgroup{padding:10px 0 2px}
+  .fgroup + .fgroup{border-top:1px dashed rgba(255,246,250,.14)}
+  .fgroup-lab{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.62rem;
+    font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--ballet);margin-bottom:9px}
+  .fgroup-lab .hrt{color:var(--fuchsia);font-size:.7rem;letter-spacing:0}
+  .fchips{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:8px}
 
   /* ============================================================
-     MASTHEAD
+     HERO — editorial, centered
      ============================================================ */
-  .mast{padding-top:clamp(46px,8vw,86px);padding-bottom:clamp(34px,5vw,52px)}
-  .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;
-    font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;
-    color:var(--ink-3);padding-bottom:18px;border-bottom:1px solid var(--line)}
-  .mast-meta b{color:var(--accent);font-weight:500}
-  .mast-name{font-family:var(--serif);font-weight:500;
-    font-size:clamp(2.7rem,8.5vw,5.1rem);line-height:.98;letter-spacing:-.02em;
-    margin-top:26px}
-  .mast-role{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px;
-    font-size:.96rem;color:var(--ink-2)}
-  .mast-role .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
-  .mast-lead{font-family:var(--serif);font-weight:400;
-    font-size:clamp(1.12rem,2.1vw,1.42rem);line-height:1.5;color:var(--ink);
-    max-width:60ch;margin-top:26px}
-  .ledger{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border-top:1px solid var(--line)}
-  .ledger-cell{padding:16px 26px 16px 0;margin-right:26px;border-right:1px solid var(--line)}
-  .ledger-cell:last-child{border-right:none;margin-right:0}
-  .ledger-num{font-family:var(--serif);font-size:1.85rem;font-weight:500;line-height:1;letter-spacing:-.01em}
-  .ledger-lab{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;
-    letter-spacing:.13em;color:var(--ink-3);margin-top:7px}
+  .hero{position:relative;overflow:hidden}
+  .hero-glow{position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(620px 340px at 50% 18%, #FFE3EF 0%, transparent 70%)}
+  .ribbon{position:absolute;top:0;height:100%;width:220px;z-index:0;pointer-events:none}
+  .ribbon-l{left:-56px}
+  .ribbon-r{right:-56px;transform:scaleX(-1)}
+  .ribbon path{fill:none;stroke-linecap:round}
+  .ribbon .base{stroke:var(--fuchsia);stroke-width:10;opacity:.9}
+  .ribbon .lite{stroke:var(--ballet);stroke-width:3.5}
+  .ribbon .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.7s ease .25s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .ribbon .bow-end{color:var(--fuchsia)}
+
+  .gems{position:absolute;inset:0;pointer-events:none;z-index:1}
+  .gem{position:absolute;color:var(--fuchsia);animation:twinkle 3s ease-in-out infinite}
+  .gem svg{width:100%;height:100%;display:block}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7) rotate(-6deg)}50%{opacity:.95;transform:scale(1.1) rotate(8deg)}}
+
+  .mast{position:relative;z-index:2;text-align:center;
+    padding-top:clamp(52px,8vw,96px);padding-bottom:clamp(40px,6vw,64px)}
+  .kicker{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.32em;
+    color:var(--cherry-d);display:inline-flex;align-items:center;gap:12px}
+  .kicker::before,.kicker::after{content:"♥";color:var(--fuchsia);font-size:.75rem;letter-spacing:0}
+
+  .mast-name{font-family:var(--disp);font-weight:800;
+    font-size:clamp(2.9rem,9.5vw,6.2rem);line-height:.98;letter-spacing:.005em;
+    margin-top:18px;position:relative;display:inline-block}
+  .mast-name .outline{color:transparent;-webkit-text-stroke:2px var(--ink);paint-order:stroke}
+  @supports not (-webkit-text-stroke:2px black){.mast-name .outline{color:var(--ink)}}
+  .mast-note{position:absolute;font-family:var(--hand);color:var(--fuchsia);
+    font-size:clamp(1.3rem,2.6vw,1.9rem);white-space:nowrap;transform:rotate(-7deg);
+    right:max(-30px,-4vw);top:-34px}
+  .mast-tag{font-family:var(--disp);font-style:italic;font-weight:400;
+    font-size:clamp(1.08rem,2.4vw,1.5rem);color:var(--ink-2);margin-top:16px}
+  .mast-role{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px;
+    margin-top:14px;font-size:.94rem;color:var(--ink-2)}
+  .mast-role .dot{width:5px;height:5px;border-radius:50%;background:var(--fuchsia)}
+  .mast-role a{border-bottom:1px solid var(--line-2)}
+  .mast-role a:hover{color:var(--fuchsia);border-color:var(--fuchsia)}
+
+  .mast-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:30px;position:relative}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;
+    font-size:.93rem;border-radius:100px;padding:13px 26px;cursor:pointer;border:1.5px solid transparent;
+    transition:transform .22s,box-shadow .22s,background .22s,color .22s,border-color .22s}
+  .btn-noir{background:var(--ink);color:var(--pearl);box-shadow:0 12px 26px -12px rgba(36,19,32,.55)}
+  .btn-noir:hover{transform:translateY(-2px);background:var(--fuchsia);box-shadow:0 16px 30px -12px rgba(214,36,127,.55)}
+  .btn-line{background:var(--pearl);color:var(--cherry-d);border-color:var(--cherry)}
+  .btn-line:hover{transform:translateY(-2px);background:var(--cherry);color:#fff}
+  .btn .hrt{color:var(--fuchsia);transition:transform .25s}
+  .btn-noir:hover .hrt{color:#fff;transform:scale(1.25)}
+  .note-arrow{position:absolute;right:calc(50% - 260px);top:-46px;display:flex;align-items:center;gap:4px;
+    font-family:var(--hand);color:var(--cherry);font-size:1.35rem;transform:rotate(4deg);pointer-events:none}
+  .note-arrow svg{width:44px;height:30px;stroke:var(--cherry);fill:none;stroke-width:2;stroke-linecap:round}
+  @media(max-width:700px){.note-arrow{display:none}}
+
+  /* swing-tag stats */
+  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:40px}
+  .tag{position:relative;background:var(--pearl);border:1.5px solid var(--line-2);
+    border-radius:8px 16px 16px 8px;padding:14px 22px 12px 30px;text-align:left;
+    box-shadow:0 10px 22px -14px rgba(158,27,55,.35)}
+  .tag::before{content:"";position:absolute;left:10px;top:50%;transform:translateY(-50%);
+    width:8px;height:8px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line-2)}
+  .tag:nth-child(odd){transform:rotate(-2.4deg)}
+  .tag:nth-child(even){transform:rotate(1.8deg)}
+  .tag-num{font-family:var(--disp);font-weight:800;font-size:1.75rem;line-height:1;color:var(--fuchsia-d)}
+  .tag-lab{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;
+    color:var(--ink-3);margin-top:6px}
+
+  /* pearls divider */
+  .pearls{display:flex;justify-content:center;gap:10px;margin-top:38px}
+  .pearls i{width:9px;height:9px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #fff 0%, #F6DEE9 55%, #D9B3C6 100%);
+    box-shadow:0 1px 2px rgba(158,27,55,.25)}
+
+  /* ============================================================
+     TICKER + LACE
+     ============================================================ */
+  .ticker{position:relative;background:var(--cherry);color:#FFF6FA;overflow:hidden;
+    border-top:1px solid var(--cherry-d);border-bottom:1px solid var(--cherry-d)}
+  .ticker-track{display:flex;width:max-content;animation:tick 26s linear infinite;will-change:transform}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker span{font-family:var(--disp);font-style:italic;font-weight:600;font-size:1.02rem;
+    padding:11px 0;white-space:nowrap}
+  .ticker b{font-style:normal;color:var(--ballet);padding:0 18px;font-weight:400}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  .lace{height:12px;background:radial-gradient(circle at 50% 100%, var(--paper) 6px, transparent 6.6px) 0 0/18px 12px repeat-x}
 
   /* ============================================================
      COURSE SECTIONS + CARDS
      ============================================================ */
-  #index{padding-bottom:30px}
-  .course{padding-top:clamp(30px,4vw,46px);scroll-margin-top:120px}
+  #index{padding-bottom:38px;position:relative;z-index:2}
+  .course{padding-top:clamp(36px,4.5vw,54px);scroll-margin-top:150px}
   .course.is-hidden{display:none}
 
-  .course-head{display:grid;grid-template-columns:1fr auto;align-items:end;
-    gap:6px 18px;padding-bottom:18px;border-bottom:1.5px solid var(--ink);margin-bottom:22px}
-  .course-id{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px 14px;grid-column:1}
-  .course-code{font-family:var(--mono);font-size:.86rem;font-weight:500;color:var(--accent);
-    letter-spacing:.03em;padding:3px 9px;border:1px solid var(--accent);border-radius:4px}
-  .course-name{font-family:var(--serif);font-weight:500;
-    font-size:clamp(1.5rem,3.3vw,2.15rem);line-height:1.05;letter-spacing:-.015em}
-  .course-blurb{grid-column:1;font-size:.93rem;color:var(--ink-2);max-width:62ch;margin-top:2px}
-  .course-count{grid-column:2;grid-row:1;align-self:start;font-family:var(--mono);
-    font-size:.72rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
+  .course-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 18px;
+    padding-bottom:18px;margin-bottom:26px;position:relative}
+  .course-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;
+    border-bottom:2px dashed var(--hueD);opacity:.65}
+  .course-id{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;grid-column:1}
+  .course-bow{width:34px;height:24px;color:var(--hue);flex:none}
+  .course-code{font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--hueD);
+    letter-spacing:.05em;padding:4px 12px;border:1.5px solid var(--hue);border-radius:100px;background:var(--pearl)}
+  .course-name{font-family:var(--disp);font-weight:800;
+    font-size:clamp(1.6rem,3.5vw,2.35rem);line-height:1.02;letter-spacing:0}
+  .course-blurb{grid-column:1;font-family:var(--disp);font-style:italic;font-size:1.02rem;
+    color:var(--ink-2);max-width:64ch;margin-top:4px}
+  .course-count{grid-column:2;grid-row:1;align-self:start;font-family:var(--mono);font-size:.66rem;
+    color:var(--hueD);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;
+    background:var(--pearl);border:1.5px solid var(--line-2);border-radius:6px 12px 12px 6px;
+    padding:7px 12px 7px 20px;position:relative;transform:rotate(2deg)}
+  .course-count::before{content:"";position:absolute;left:7px;top:50%;transform:translateY(-50%);
+    width:6px;height:6px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line-2)}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:18px}
 
-  .card{display:flex;flex-direction:column;background:var(--card);
-    border:1px solid var(--line-2);border-radius:var(--r);padding:20px 20px 18px;
-    position:relative;overflow:hidden;
-    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+  .card{display:flex;flex-direction:column;background:var(--pearl);
+    border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 19px;
+    position:relative;opacity:0;
+    box-shadow:0 5px 16px -12px rgba(158,27,55,.28);
+    transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+  .card.in{animation:rise .5s cubic-bezier(.2,.7,.3,1) var(--d,0ms) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.975)}to{opacity:1;transform:none}}
   .card.is-hidden{display:none}
-  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
-    background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .26s ease}
-  .card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--ink);
-    background:var(--card-hi);box-shadow:0 14px 30px -16px rgba(27,26,25,.35)}
-  .card:hover::before,.card:focus-visible::before{transform:scaleY(1)}
-  .card-code{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.06em;
-    text-transform:uppercase;color:var(--ink-3)}
-  .card-title{font-family:var(--serif);font-weight:500;font-size:1.16rem;line-height:1.22;
-    letter-spacing:-.01em;margin-top:11px;
-    background-image:linear-gradient(var(--accent),var(--accent));background-repeat:no-repeat;
-    background-position:0 100%;background-size:0% 1.5px;
-    transition:background-size .34s ease;padding-bottom:2px;align-self:start}
-  .card:hover .card-title,.card:focus-visible .card-title{background-size:100% 1.5px}
+  .card::after{content:"";position:absolute;inset:7px;border:1.5px dashed var(--hue);
+    border-radius:calc(var(--r) - 6px);opacity:0;transition:opacity .28s ease;pointer-events:none}
+  .card:hover,.card:focus-visible{transform:translateY(-6px) rotate(-.35deg);border-color:var(--hue);
+    box-shadow:0 22px 40px -20px rgba(158,27,55,.5)}
+  .card:hover::after,.card:focus-visible::after{opacity:.75}
+  .card-bow{position:absolute;top:-9px;right:16px;width:34px;height:24px;color:var(--hue);
+    opacity:0;transform:scale(.5) rotate(14deg);transform-origin:top center;
+    transition:opacity .28s ease,transform .34s cubic-bezier(.2,.7,.3,1.25)}
+  .card:hover .card-bow,.card:focus-visible .card-bow{opacity:1;transform:scale(1) rotate(0)}
+  .card-code{font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--hueD)}
+  .card-title{font-family:var(--disp);font-weight:600;font-size:1.22rem;line-height:1.2;
+    margin-top:10px;
+    background-image:linear-gradient(90deg,var(--hue),var(--hue));background-repeat:no-repeat;
+    background-position:0 100%;background-size:0% 2px;
+    transition:background-size .34s ease;padding-bottom:3px;align-self:start}
+  .card:hover .card-title,.card:focus-visible .card-title{background-size:100% 2px}
   .card-desc{font-size:.9rem;line-height:1.5;color:var(--ink-2);margin-top:9px}
-  .card-cta{margin-top:auto;padding-top:16px;font-family:var(--mono);font-size:.69rem;
-    text-transform:uppercase;letter-spacing:.1em;color:var(--ink);
-    display:inline-flex;align-items:center;gap:7px}
-  .card-cta i{font-style:normal;transition:transform .24s ease;color:var(--accent)}
+  .card-cta{margin-top:auto;padding-top:16px;font-family:var(--mono);font-size:.66rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.12em;color:var(--hueD);
+    display:inline-flex;align-items:center;gap:8px}
+  .card-cta em{font-style:normal;color:var(--hue)}
+  .card-cta i{font-style:normal;transition:transform .24s ease}
   .card:hover .card-cta i,.card:focus-visible .card-cta i{transform:translateX(5px)}
 
   /* ============================================================
-     EMPTY STATE + FOOTER
+     EMPTY STATE + FOOTER + TO-TOP + CLICK HEARTS
      ============================================================ */
-  .empty{display:none;text-align:center;padding:70px 20px;border:1px dashed var(--line-2);
-    border-radius:var(--r);margin-top:30px}
+  .empty{display:none;text-align:center;padding:64px 20px;border:2px dashed var(--line-2);
+    border-radius:var(--r);margin-top:34px;background:var(--pearl)}
   .empty.show{display:block}
-  .empty p{font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
-  .empty span{color:var(--accent)}
-  .empty button{margin-top:16px;font-family:var(--mono);font-size:.74rem;text-transform:uppercase;
-    letter-spacing:.08em;cursor:pointer;background:var(--ink);color:var(--paper);border:none;
-    border-radius:100px;padding:9px 18px}
-  .empty button:hover{background:var(--accent)}
+  .empty .empty-bow{width:52px;height:37px;color:var(--fuchsia);margin:0 auto 14px}
+  .empty p{font-family:var(--disp);font-size:1.3rem}
+  .empty p span{color:var(--fuchsia)}
+  .empty button{margin-top:16px;font-family:var(--sans);font-weight:600;font-size:.85rem;cursor:pointer;
+    background:var(--ink);color:var(--pearl);border:none;border-radius:100px;padding:11px 24px;
+    transition:background .2s,transform .2s}
+  .empty button:hover{background:var(--fuchsia);transform:translateY(-2px)}
 
-  footer{border-top:1px solid var(--line);margin-top:30px;padding-top:34px;padding-bottom:54px}
-  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
-  .foot-name{font-family:var(--serif);font-weight:500;font-size:1.5rem;letter-spacing:-.01em}
-  .foot-meta{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;
-    color:var(--ink-3);margin-top:8px;line-height:1.8}
-  .foot a{border-bottom:1px solid var(--line-2)}
-  .foot a:hover{border-color:var(--accent);color:var(--accent)}
-  .totop{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;
-    color:var(--ink-2);border:1px solid var(--line-2);border-radius:100px;padding:8px 15px;
-    transition:background .2s,color .2s,border-color .2s}
-  .totop:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  footer{background:var(--ink);color:#FFF3F8;margin-top:44px;position:relative;z-index:2}
+  .foot-lace{height:12px;background:radial-gradient(circle at 50% 0, var(--ink) 6px, transparent 6.6px) 0 0/18px 12px repeat-x;
+    transform:translateY(-11px)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:22px;
+    padding-top:26px;padding-bottom:52px}
+  .foot-hand{font-family:var(--hand);font-size:clamp(1.7rem,3.4vw,2.3rem);color:var(--ballet);
+    transform:rotate(-2deg);display:inline-block}
+  .foot-name{font-family:var(--disp);font-weight:800;font-size:1.55rem;margin-top:6px}
+  .foot-meta{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;
+    color:rgba(255,243,248,.6);margin-top:10px;line-height:2}
+  .foot-meta a{border-bottom:1px solid rgba(255,243,248,.35)}
+  .foot-meta a:hover{color:var(--ballet);border-color:var(--ballet)}
+  .foot-pearls{display:flex;gap:9px;padding-top:34px;justify-content:center}
+  .foot-pearls i{width:7px;height:7px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #fff 0%, #E8C7D8 60%, #B98BA5 100%)}
+  .btn-foot{background:transparent;color:#FFF3F8;border-color:rgba(255,246,250,.4)}
+  .btn-foot:hover{background:var(--fuchsia);border-color:var(--fuchsia);color:#fff;transform:translateY(-2px)}
+
+  .toTop{position:fixed;right:22px;bottom:22px;z-index:70;width:54px;height:54px;border-radius:50%;
+    background:var(--ink);border:1.5px solid rgba(255,246,250,.25);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 14px 28px -12px rgba(36,19,32,.6);opacity:0;transform:translateY(14px);pointer-events:none;
+    transition:opacity .3s,transform .3s,background .3s}
+  .toTop.show{opacity:1;transform:none;pointer-events:auto}
+  .toTop:hover{transform:translateY(-3px);background:var(--fuchsia)}
+  .toTop svg{width:28px;height:20px;color:var(--ballet)}
+
+  .clickheart{position:fixed;z-index:90;pointer-events:none;color:var(--fuchsia);
+    font-size:15px;transform:translate(-50%,-50%);animation:floatheart .85s ease-out forwards}
+  @keyframes floatheart{
+    0%{opacity:.95;transform:translate(-50%,-50%) scale(.7)}
+    100%{opacity:0;transform:translate(-50%,-240%) scale(1.5) rotate(12deg)}
+  }
 
   /* ============================================================
-     RESPONSIVE
+     RESPONSIVE + MOTION
      ============================================================ */
+  @media(max-width:900px){.ribbon{opacity:.35;width:160px}}
   @media(max-width:760px){
+    .ribbon{opacity:.16;width:120px}
+    .ribbon-l{left:-72px}
+    .ribbon-r{right:-72px}
     .brand-sub{display:none}
     .cmd-tools{flex-wrap:wrap}
-    .search{flex:1 1 100%;order:1}
-    .chips{flex:1 1 100%;order:2}
+    .search{flex:1 1 calc(100% - 118px);order:1}
+    .fbtn{order:2}
+    .chips{flex:1 1 100%;order:3}
     .course-head{grid-template-columns:1fr}
-    .course-count{grid-column:1;grid-row:auto;margin-top:6px}
-    .ledger-cell{padding:13px 18px 13px 0;margin-right:18px}
-    .ledger-num{font-size:1.55rem}
+    .course-count{grid-column:1;grid-row:auto;margin-top:8px;justify-self:start}
+    .mast-note{right:-6px;top:-30px}
   }
   @media(max-width:430px){
     .grid{grid-template-columns:1fr}
     .gh span{display:none}
     .gh{padding:7px 10px}
+    .tag{padding:11px 16px 10px 26px}
+    .tag-num{font-size:1.45rem}
   }
 
   @media(prefers-reduced-motion:reduce){
-    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+    .card{opacity:1}
+    .gem,.clickheart{display:none}
+    .ribbon .draw{stroke-dashoffset:0}
+    .ticker-track{animation:none!important}
+    .toTop{opacity:1;transform:none;pointer-events:auto}
   }
 </style>
 </head>
 <body>
 
-<!-- ===================== STICKY COMMAND BAR ===================== -->
+<!-- ===================== SVG SPRITE (bows & gems) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bow" viewBox="0 0 64 44">
+    <path fill="currentColor" d="M32 16 C18 2 2 6 6 18 C9 28 24 26 32 16 Z"/>
+    <path fill="currentColor" d="M32 16 C46 2 62 6 58 18 C55 28 40 26 32 16 Z"/>
+    <path fill="currentColor" opacity=".82" d="M28 20 C22 30 20 37 24 43 C27 40 30 31 32 22 Z"/>
+    <path fill="currentColor" opacity=".82" d="M36 20 C42 30 44 37 40 43 C37 40 34 31 32 22 Z"/>
+    <rect x="27" y="12" width="10" height="9" rx="3.2" fill="currentColor"/>
+    <circle cx="13" cy="16" r="2.1" fill="#fff" opacity=".55"/>
+    <circle cx="51" cy="16" r="2.1" fill="#fff" opacity=".55"/>
+  </symbol>
+  <symbol id="gem" viewBox="0 0 20 20">
+    <path fill="currentColor" d="M10 1 L17 7 L10 19 L3 7 Z"/>
+    <path d="M3 7 H17 M10 1 L7 7 L10 19 M10 1 L13 7 L10 19" stroke="#fff" stroke-width="1" opacity=".55" fill="none"/>
+  </symbol>
+</svg>
+
+<!-- ===================== NOIR COMMAND BAR ===================== -->
 <header class="cmd">
   <div class="wrap cmd-top">
     <div class="brand">
+      <svg class="brand-bow" aria-hidden="true"><use href="#bow"/></svg>
       <a href="#top" class="brand-mark">Naomie Bambara</a>
       <span class="brand-sub">Project Portfolio</span>
     </div>
@@ -232,192 +411,312 @@
   <div class="wrap cmd-tools">
     <div class="search" id="searchWrap">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-      <input type="search" id="search" placeholder="Search 84 presentations…" aria-label="Search presentations" autocomplete="off">
+      <input type="search" id="search" placeholder="Search 93 presentations…" aria-label="Search presentations" autocomplete="off">
       <button class="clear" id="clearBtn" type="button" aria-label="Clear search">×</button>
     </div>
+    <button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fpanel">
+      Filters <span class="fbadge" id="fbadge">0</span> <span class="caret" aria-hidden="true">▾</span>
+    </button>
     <nav class="chips" id="chips" aria-label="Filter by course"></nav>
+  </div>
+  <div class="fpanel" id="fpanel" role="region" aria-label="Filter projects">
+    <div class="wrap fpanel-in">
+      <div class="fpanel-head">
+        <span class="fcount" id="fcount" aria-live="polite"></span>
+        <button class="fclear" id="fclear" type="button">Clear all filters</button>
+      </div>
+      <div class="fgroup">
+        <div class="fgroup-lab"><span class="hrt" aria-hidden="true">♥</span> Language</div>
+        <div class="fchips" id="langChips"></div>
+      </div>
+      <div class="fgroup">
+        <div class="fgroup-lab"><span class="hrt" aria-hidden="true">♥</span> Discipline</div>
+        <div class="fchips" id="discChips"></div>
+      </div>
+      <div class="fgroup">
+        <div class="fgroup-lab"><span class="hrt" aria-hidden="true">♥</span> In-Demand Skills</div>
+        <div class="fchips" id="skillChips"></div>
+      </div>
+    </div>
   </div>
 </header>
 
 <a id="top"></a>
 
-<!-- ===================== MASTHEAD ===================== -->
-<section class="wrap mast">
-  <div class="mast-meta">
-    <span>Project Portfolio <b>·</b> Interactive Decks</span>
-    <span id="metaYears">2023 — 2026</span>
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <svg class="ribbon ribbon-l" viewBox="0 0 220 760" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+    <path class="base draw" pathLength="1" d="M40 -20 C150 90 -30 210 80 330 C170 430 10 540 90 660 C120 706 150 730 190 750"/>
+    <path class="lite draw" pathLength="1" d="M40 -20 C150 90 -30 210 80 330 C170 430 10 540 90 660 C120 706 150 730 190 750"/>
+    <g class="bow-end" transform="translate(168 738) rotate(24) scale(.9)">
+      <use href="#bow" x="-32" y="-22" width="64" height="44"/>
+    </g>
+  </svg>
+  <svg class="ribbon ribbon-r" viewBox="0 0 220 760" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+    <path class="base draw" pathLength="1" d="M40 -20 C150 90 -30 210 80 330 C170 430 10 540 90 660 C120 706 150 730 190 750"/>
+    <path class="lite draw" pathLength="1" d="M40 -20 C150 90 -30 210 80 330 C170 430 10 540 90 660 C120 706 150 730 190 750"/>
+    <g class="bow-end" transform="translate(168 738) rotate(24) scale(.9)">
+      <use href="#bow" x="-32" y="-22" width="64" height="44"/>
+    </g>
+  </svg>
+
+  <div class="gems" aria-hidden="true">
+    <span class="gem" style="left:14%;top:18%;width:14px;height:14px;animation-delay:.1s"><svg><use href="#gem"/></svg></span>
+    <span class="gem" style="left:22%;top:58%;width:10px;height:10px;animation-delay:1.2s;color:var(--cherry)"><svg><use href="#gem"/></svg></span>
+    <span class="gem" style="left:78%;top:22%;width:12px;height:12px;animation-delay:.7s;color:var(--champagne)"><svg><use href="#gem"/></svg></span>
+    <span class="gem" style="left:85%;top:52%;width:15px;height:15px;animation-delay:1.8s"><svg><use href="#gem"/></svg></span>
+    <span class="gem" style="left:64%;top:8%;width:9px;height:9px;animation-delay:2.3s;color:var(--cherry)"><svg><use href="#gem"/></svg></span>
+    <span class="gem" style="left:36%;top:10%;width:11px;height:11px;animation-delay:1.5s;color:var(--champagne)"><svg><use href="#gem"/></svg></span>
   </div>
-  <h1 class="mast-name">Naomie Bambara</h1>
-  <div class="mast-role">
-    <span>St. Cloud State University</span>
-    <span class="dot" aria-hidden="true"></span>
-    <span>Finance &amp; Strategy</span>
-    <span class="dot" aria-hidden="true"></span>
-    <a href="https://github.com/joliage" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-2)">github.com/joliage</a>
+
+  <div class="wrap mast">
+    <span class="kicker">Project Portfolio · Interactive Decks · 2023—2026</span>
+
+    <h1 class="mast-name">
+      <span class="outline">Naomie</span> Bambara
+      <span class="mast-note">welcome, darling</span>
+    </h1>
+
+    <p class="mast-tag">A couture collection of ninety-three interactive presentations —<br>
+    stitched by hand in finance, strategy &amp; global marketing.</p>
+
+    <div class="mast-role">
+      <span>St. Cloud State University</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>Finance &amp; Strategy</span>
+      <span class="dot" aria-hidden="true"></span>
+      <a href="https://github.com/joliage" target="_blank" rel="noopener">github.com/joliage</a>
+    </div>
+
+    <div class="mast-actions">
+      <span class="note-arrow" aria-hidden="true">feeling lucky?
+        <svg viewBox="0 0 44 30"><path d="M2 6 C14 2 26 8 32 18 M32 18 l-8 -2 M32 18 l1 -8"/></svg>
+      </span>
+      <a class="btn btn-noir" href="#index">Browse the collection <span class="hrt" aria-hidden="true">♥</span></a>
+      <button class="btn btn-line" id="surprise" type="button">Pick one for me</button>
+    </div>
+
+    <div class="tags" id="ledger"></div>
+
+    <div class="pearls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
-  <p class="mast-lead">A working index of interactive presentations and written case analyses across international finance, corporate strategy, and global marketing — each one a self-contained, browser-based deck. Pick a course below, then open any entry.</p>
-  <div class="ledger" id="ledger"></div>
 </section>
+
+<!-- ===================== TICKER ===================== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+<div class="lace" aria-hidden="true"></div>
 
 <!-- ===================== INDEX (rendered) ===================== -->
 <main class="wrap" id="index">
   <div class="empty" id="empty" role="status">
-    <p>No presentations match “<span id="emptyQ"></span>”.</p>
+    <svg class="empty-bow" aria-hidden="true"><use href="#bow"/></svg>
+    <p>Nothing in the collection matches <span id="emptyQ">your filters</span>.</p>
     <button type="button" id="resetBtn">Reset filters</button>
   </div>
 </main>
 
 <noscript>
-  <div class="wrap" style="padding:40px 0;font-family:var(--serif)">
+  <div class="wrap" style="padding:40px 0;font-family:var(--disp)">
     This portfolio loads its catalog with JavaScript. Please enable it, or browse the
-    repositories directly at <a href="https://github.com/joliage" style="color:#8E2C3B">github.com/joliage</a>.
+    repositories directly at <a href="https://github.com/joliage" style="color:#D6247F">github.com/joliage</a>.
   </div>
 </noscript>
 
 <!-- ===================== FOOTER ===================== -->
 <footer>
+  <div class="foot-lace" aria-hidden="true"></div>
   <div class="wrap foot">
     <div>
+      <span class="foot-hand">merci for visiting</span>
       <div class="foot-name">Naomie Bambara</div>
       <div class="foot-meta">
         <span id="footStats"></span><br>
         St. Cloud State University · <a href="https://github.com/joliage" target="_blank" rel="noopener">github.com/joliage</a>
       </div>
     </div>
-    <a href="#top" class="totop">Back to top ↑</a>
+    <a href="#top" class="btn btn-foot">Back to top ↑</a>
   </div>
+  <div class="wrap foot-pearls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div style="height:26px"></div>
 </footer>
+
+<button class="toTop" id="toTop" type="button" aria-label="Back to top">
+  <svg aria-hidden="true"><use href="#bow"/></svg>
+</button>
 
 <script>
 /* =================================================================
    EDIT YOUR DETAILS + ADD PRESENTATIONS HERE
    - To add a new presentation, drop a new {title, desc, url}
      object into the right course's "items" array.
-   - "code" on an item is optional; it overrides the course code
-     (used for the one-off courses at the bottom).
+   - TAGS: every item automatically inherits
+       GLOBAL_LANGS + the course's "langs"   (programming languages)
+       course's "disc"                        (disciplines)
+       GLOBAL_SKILLS + the course's "skills"  (job-market skills)
+     and an item can ADD its own langs/disc/skills arrays on top.
+     Filter chips are generated from whatever tags exist, so new
+     tags (e.g. "Java", "MongoDB" on future CS projects) create
+     their own filter buttons automatically.
    ================================================================= */
+const GLOBAL_LANGS  = ["JavaScript","HTML","CSS"];
+const GLOBAL_SKILLS = ["Data Visualization","Web Development"];
+
 const COURSES = [
   {
     id:"fire473", code:"FIRE 473", name:"International Finance",
+    hue:"#D6247F", hueD:"#A3125F",
+    langs:[], disc:["Finance","International Business","Computer Science"],
+    skills:["Financial Analysis","Global Markets & FX"],
     blurb:"Currency markets, exposure management, and the architecture of the global financial system.",
     items:[
       {title:"Multinational Financial Management", desc:"The scope of financial management for enterprises operating across borders.", url:"https://joliage.github.io/International-Finance-FIRE-473-Multinational-Financial-Management-Presentation/"},
-      {title:"Financial Goals, Governance & the Market for Corporate Control", desc:"Ownership structures, governance, and the mechanisms that discipline management.", url:"https://joliage.github.io/FIRE-473-Financial-Goals-Corporate-Governance-the-Market-for-Corporate-Control-Presentation/"},
-      {title:"The International Monetary System", desc:"Exchange-rate regimes and the institutions governing global currency relations.", url:"https://joliage.github.io/International-Finance-FIRE-473-The-International-Monetary-System-Presentation/"},
-      {title:"The Balance of Payments", desc:"How nations record international trade, transactions, and capital flows.", url:"https://joliage.github.io/International-Finance-FIRE-473-The-Balance-of-Payments-Presentation/"},
+      {title:"Financial Goals, Governance & the Market for Corporate Control", desc:"Ownership structures, governance, and the mechanisms that discipline management.", url:"https://joliage.github.io/FIRE-473-Financial-Goals-Corporate-Governance-the-Market-for-Corporate-Control-Presentation/", skills:["Corporate Governance"]},
+      {title:"The International Monetary System", desc:"Exchange-rate regimes and the institutions governing global currency relations.", url:"https://joliage.github.io/International-Finance-FIRE-473-The-International-Monetary-System-Presentation/", skills:["Economic Analysis"]},
+      {title:"The Balance of Payments", desc:"How nations record international trade, transactions, and capital flows.", url:"https://joliage.github.io/International-Finance-FIRE-473-The-Balance-of-Payments-Presentation/", skills:["Economic Analysis"]},
       {title:"The Foreign Exchange Market", desc:"Structure, participants, and mechanics of the world's largest market.", url:"https://joliage.github.io/International-Finance-FIRE-473-The-Foreign-Exchange-Market-Presentation/"},
-      {title:"Exchange Rate Determination & Intervention", desc:"What moves exchange rates and how central banks intervene.", url:"https://joliage.github.io/International-Finance-FIRE-473-Foreign-Exchange-Rate-Determination-Intervention-Presentation/"},
-      {title:"International Parity Conditions", desc:"Purchasing-power parity, interest-rate parity, and the Fisher effect.", url:"https://joliage.github.io/International-Finance-FIRE-473-International-Parity-Conditions-Presentation/"},
-      {title:"Foreign Currency Derivatives", desc:"Forwards, futures, and options for managing currency risk.", url:"https://joliage.github.io/International-Finance-FIRE-473-Foreign-Currency-Derivatives-Presentation/"},
-      {title:"Interest Rate Risk & Swaps", desc:"Hedging interest-rate exposure with swap instruments.", url:"https://joliage.github.io/International-Finance-FIRE-473-Interest-Rate-Risk-Swaps-Presentation/"},
-      {title:"Transaction Exposure", desc:"Measuring and hedging currency risk on contracted cash flows.", url:"https://joliage.github.io/International-Finance-FIRE-473-Transaction-Exposure-Presentation/"},
-      {title:"Translation Exposure", desc:"Accounting exposure from consolidating foreign-subsidiary financials.", url:"https://joliage.github.io/International-Finance-FIRE-473-Translation-Exposure-Presentation/"},
-      {title:"Operating Exposure", desc:"How long-run currency shifts reshape future cash flows, competitiveness, and firm value.", url:"https://joliage.github.io/International-Finance-FIRE-473-Operating-Exposure-Conditions-Presentation/"},
-      {title:"The Global Cost & Availability of Capital", desc:"How global market access lowers the cost and widens the availability of capital.", url:"https://joliage.github.io/International-Finance-FIRE-473-Global-Cost-Availability-of-Capital-Presentation/"},
-      {title:"Funding the Multinational Firm", desc:"Raising debt and equity across global markets to fund the enterprise.", url:"https://joliage.github.io/International-Finance-FIRE-473-Funding-the-Multinational-Firm-Presentation/"},
+      {title:"Exchange Rate Determination & Intervention", desc:"What moves exchange rates and how central banks intervene.", url:"https://joliage.github.io/International-Finance-FIRE-473-Foreign-Exchange-Rate-Determination-Intervention-Presentation/", skills:["Economic Analysis"]},
+      {title:"International Parity Conditions", desc:"Purchasing-power parity, interest-rate parity, and the Fisher effect.", url:"https://joliage.github.io/International-Finance-FIRE-473-International-Parity-Conditions-Presentation/", langs:["Python"], disc:["Mathematics"], skills:["Financial Modeling","Quantitative Analysis"]},
+      {title:"Foreign Currency Derivatives", desc:"Forwards, futures, and options for managing currency risk.", url:"https://joliage.github.io/International-Finance-FIRE-473-Foreign-Currency-Derivatives-Presentation/", langs:["Python"], disc:["Mathematics"], skills:["Derivatives & Hedging","Risk Management","Financial Modeling"]},
+      {title:"Interest Rate Risk & Swaps", desc:"Hedging interest-rate exposure with swap instruments.", url:"https://joliage.github.io/International-Finance-FIRE-473-Interest-Rate-Risk-Swaps-Presentation/", langs:["Python"], disc:["Mathematics"], skills:["Derivatives & Hedging","Risk Management"]},
+      {title:"Transaction Exposure", desc:"Measuring and hedging currency risk on contracted cash flows.", url:"https://joliage.github.io/International-Finance-FIRE-473-Transaction-Exposure-Presentation/", langs:["Python"], disc:["Mathematics"], skills:["Risk Management","Derivatives & Hedging","Financial Modeling"]},
+      {title:"Translation Exposure", desc:"Accounting exposure from consolidating foreign-subsidiary financials.", url:"https://joliage.github.io/International-Finance-FIRE-473-Translation-Exposure-Presentation/", langs:["Python"], skills:["Risk Management"]},
+      {title:"Operating Exposure", desc:"How long-run currency shifts reshape future cash flows, competitiveness, and firm value.", url:"https://joliage.github.io/International-Finance-FIRE-473-Operating-Exposure-Conditions-Presentation/", langs:["Python"], skills:["Risk Management","Financial Modeling"]},
+      {title:"The Global Cost & Availability of Capital", desc:"How global market access lowers the cost and widens the availability of capital.", url:"https://joliage.github.io/International-Finance-FIRE-473-Global-Cost-Availability-of-Capital-Presentation/", langs:["Python"], disc:["Mathematics"], skills:["Valuation","Financial Modeling"]},
+      {title:"Funding the Multinational Firm", desc:"Raising debt and equity across global markets to fund the enterprise.", url:"https://joliage.github.io/International-Finance-FIRE-473-Funding-the-Multinational-Firm-Presentation/", langs:["Python"], skills:["Financial Modeling"]},
       {title:"Multinational Tax Management", desc:"Managing cross-border taxation, tax treaties, and transfer pricing efficiently.", url:"https://joliage.github.io/International-Finance-FIRE-473-Multinational-Tax-Management-Presentation/"},
-      {title:"Foreign Direct Investment & Political Risk", desc:"Choosing where to invest abroad and managing political and country risk.", url:"https://joliage.github.io/International-Finance-FIRE-473-Foreign-Direct-Investment-Political-Risk-Presentation/"},
-      {title:"Multinational Capital Budgeting & Cross-Border Acquisitions", desc:"Valuing foreign projects and cross-border M&A with risk-adjusted cash flows.", url:"https://joliage.github.io/International-Finance-FIRE-473-Multinational-Capital-Budgeting-Cross-Border-Acquisition-Presentation/"},
-      {title:"International Trade Finance", desc:"Financing and de-risking cross-border trade with letters of credit and trade instruments.", url:"https://joliage.github.io/International-Finance-FIRE-473-International-Trade-Finance-Presentation/"},
-      {title:"Interest Rate Parity — Homework 1", desc:"Applied work on the no-arbitrage link between rates and forward prices.", url:"https://joliage.github.io/International-Finance-FIRE-473-Interest-Rate-Parity-Homework-1-Presentation/"},
-      {title:"Cross Rates & Arbitrage — Homework 2", desc:"Computing cross rates and identifying triangular arbitrage.", url:"https://joliage.github.io/International-Finance-FIRE-473-Cross-Rates-Arbitrage-Homework-2-Presentation/"},
-      {title:"Options & Futures — Homework 3", desc:"Valuation and strategy with derivative contracts.", url:"https://joliage.github.io/International-Finance-FIRE-473-Options-Futures-Homework-3-Presentation/"}
+      {title:"Foreign Direct Investment & Political Risk", desc:"Choosing where to invest abroad and managing political and country risk.", url:"https://joliage.github.io/International-Finance-FIRE-473-Foreign-Direct-Investment-Political-Risk-Presentation/", langs:["Python"], skills:["Risk Management"]},
+      {title:"Multinational Capital Budgeting & Cross-Border Acquisitions", desc:"Valuing foreign projects and cross-border M&A with risk-adjusted cash flows.", url:"https://joliage.github.io/International-Finance-FIRE-473-Multinational-Capital-Budgeting-Cross-Border-Acquisition-Presentation/", langs:["Python"], disc:["Mathematics"], skills:["Capital Budgeting","Valuation","Financial Modeling"]},
+      {title:"International Trade Finance", desc:"Financing and de-risking cross-border trade with letters of credit and trade instruments.", url:"https://joliage.github.io/International-Finance-FIRE-473-International-Trade-Finance-Presentation/", skills:["Risk Management"]},
+      {title:"Interest Rate Parity — Homework 1", desc:"Applied work on the no-arbitrage link between rates and forward prices.", url:"https://joliage.github.io/International-Finance-FIRE-473-Interest-Rate-Parity-Homework-1-Presentation/", langs:["Python"], disc:["Mathematics"], skills:["Financial Modeling","Quantitative Analysis"]},
+      {title:"Cross Rates & Arbitrage — Homework 2", desc:"Computing cross rates and identifying triangular arbitrage.", url:"https://joliage.github.io/International-Finance-FIRE-473-Cross-Rates-Arbitrage-Homework-2-Presentation/", langs:["Python"], disc:["Mathematics"], skills:["Quantitative Analysis"]},
+      {title:"Options & Futures — Homework 3", desc:"Valuation and strategy with derivative contracts.", url:"https://joliage.github.io/International-Finance-FIRE-473-Options-Futures-Homework-3-Presentation/", langs:["Python"], disc:["Mathematics"], skills:["Derivatives & Hedging","Quantitative Analysis"]}
     ]
   },
   {
     id:"mgmt497", code:"MGMT 497", name:"Strategic Management",
+    hue:"#C92B4C", hueD:"#9E1B37",
+    langs:[], disc:["Strategic Management","Management","Computer Science"],
+    skills:["Strategic Planning","Competitive Analysis","Business Analysis"],
     blurb:"The full strategic-management process, applied largely to The Coca-Cola Company, plus written case analyses.",
     items:[
       {title:"Introduction to Strategic Management", desc:"Foundations of the strategic-management process and competitive advantage.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Presentation/"},
       {title:"Business Vision & Mission", desc:"The role of vision and mission in setting strategic direction.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Business-Vision-Mission-Presentation/"},
       {title:"Crafting Vision & Mission for Coca-Cola", desc:"Applied vision and mission development for The Coca-Cola Company.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Crafting-Vision-Mission-for-Coca-Cola-Presentation/"},
-      {title:"External Opportunities & Threats", desc:"Scanning the macro-environment for opportunities and threats.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-External-Opportunity-Factors-and-External-Threats-Presentation/"},
-      {title:"The EFE Matrix", desc:"Quantifying external strategic factors with the External Factor Evaluation matrix.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-EFE-Matrix-Presentation/"},
+      {title:"External Opportunities & Threats", desc:"Scanning the macro-environment for opportunities and threats.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-External-Opportunity-Factors-and-External-Threats-Presentation/", skills:["Market Research"]},
+      {title:"The EFE Matrix", desc:"Quantifying external strategic factors with the External Factor Evaluation matrix.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-EFE-Matrix-Presentation/", skills:["Decision-Making"]},
       {title:"The Competitive Profile Matrix", desc:"Benchmarking Coca-Cola against rivals on critical success factors.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-The-Competitive-Profile-Matrix-Presentation/"},
       {title:"The Internal Assessment", desc:"Evaluating internal resources, capabilities, and functions.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-The-Internal-Assessment-Presentation/"},
-      {title:"The IFE Matrix", desc:"Scoring internal strengths and weaknesses with the Internal Factor Evaluation matrix.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-The-IFE-Matrix-Presentation/"},
+      {title:"The IFE Matrix", desc:"Scoring internal strengths and weaknesses with the Internal Factor Evaluation matrix.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-The-IFE-Matrix-Presentation/", skills:["Decision-Making"]},
       {title:"Strategies in Action", desc:"Types of strategies and the setting of long-term objectives.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Strategies-in-Action-Presentation/"},
       {title:"Strategies in Action II", desc:"Continued analysis of strategy types and Coca-Cola's posture.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Strategies-in-Action-2-Presentation/"},
-      {title:"SWOT / SOWT Analysis — Coca-Cola", desc:"Generating strategies by matching internal and external factors.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-SWOT-SOWT-Analysis-for-the-Coca-Cola-Company-Presentation/"},
-      {title:"The SPACE & BCG Matrices — Coca-Cola", desc:"Strategic position and portfolio analysis via SPACE and BCG.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-The-SPACE-BCG-Matrices-for-Coca-Cola-Presentation/"},
-      {title:"Internal-External & Grand Strategies", desc:"The IE matrix and Grand Strategy matrix for strategy selection.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Internal-External-Grand-Strategies-Presentation/"},
-      {title:"Strategy Analysis & Choice", desc:"Prioritizing strategies with the QSPM framework.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Strategy-Analysis-Choice-Presentation/"},
-      {title:"Under Armour, Inc. — Strategic Case Analysis", desc:"A full written strategic case analysis of Under Armour, Inc.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Under-Armour-Inc-Strategic-Written-Case-Analysis-Choice-Presentation/"},
-      {title:"PepsiCo — Strategic Case Analysis", desc:"A comprehensive written strategic case analysis of PepsiCo.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Pepsi-Strategic-Written-Case-Analysis-Choice-Presentation/"}
+      {title:"SWOT / SOWT Analysis — Coca-Cola", desc:"Generating strategies by matching internal and external factors.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-SWOT-SOWT-Analysis-for-the-Coca-Cola-Company-Presentation/", skills:["SWOT Analysis"]},
+      {title:"The SPACE & BCG Matrices — Coca-Cola", desc:"Strategic position and portfolio analysis via SPACE and BCG.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-The-SPACE-BCG-Matrices-for-Coca-Cola-Presentation/", skills:["Decision-Making"]},
+      {title:"Internal-External & Grand Strategies", desc:"The IE matrix and Grand Strategy matrix for strategy selection.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Internal-External-Grand-Strategies-Presentation/", skills:["Decision-Making"]},
+      {title:"Strategy Analysis & Choice", desc:"Prioritizing strategies with the QSPM framework.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Strategy-Analysis-Choice-Presentation/", skills:["Decision-Making"]},
+      {title:"Under Armour, Inc. — Strategic Case Analysis", desc:"A full written strategic case analysis of Under Armour, Inc.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Under-Armour-Inc-Strategic-Written-Case-Analysis-Choice-Presentation/", skills:["SWOT Analysis","Decision-Making"]},
+      {title:"PepsiCo — Strategic Case Analysis", desc:"A comprehensive written strategic case analysis of PepsiCo.", url:"https://joliage.github.io/Strategic-Management-MGMT-497-Pepsi-Strategic-Written-Case-Analysis-Choice-Presentation/", skills:["SWOT Analysis","Decision-Making"]}
     ]
   },
   {
     id:"mktg416", code:"MKTG 416", name:"Global Marketing Strategy",
+    hue:"#F06FA7", hueD:"#BE3F76",
+    langs:[], disc:["Marketing","International Business","Computer Science"],
+    skills:["Marketing Strategy","Market Research","Cross-Cultural Communication"],
     blurb:"Taking brands across borders — culture, entry, positioning, channels, and global campaign decisions.",
     items:[
       {title:"Culture in International Marketing", desc:"How cultural dimensions shape decisions across global markets.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Culture-in-International-Marketing-Presentation/"},
-      {title:"Country Selection & Entry Strategies", desc:"Choosing target markets and the right mode of entry.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Country-Selection-Entry-Strategies-Presentation/"},
-      {title:"Market Research in the International Environment", desc:"Designing and conducting market research across borders.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Market-Research-in-the-International-Environment-Presentation/"},
-      {title:"Segmentation in an International Context", desc:"Segmenting and targeting customers across countries.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Markets-Segmentation-in-an-International-Context-Presentation/"},
-      {title:"International Positioning", desc:"Positioning brands for diverse global audiences.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-International-Positioning-Presentation/"},
-      {title:"Marketing Channel Management", desc:"Designing and managing global distribution channels.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-International-Marketing-Channel-Management-Presentation/"},
-      {title:"Distribution, Exporting & Retailing", desc:"Export operations and international retail strategy.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-International-Distribution-Exporting-Retailing-Presentation/"},
-      {title:"Standardize or Adapt?", desc:"The core tension between global standardization and local adaptation.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Standardize-or-Adapt--Presentation/"},
-      {title:"Globally Integrated Marketing Communications", desc:"Coordinating promotion and messaging across markets.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Globally-Integrated-Marketing-Communications-Presentation/"},
-      {title:"Sales Promotions & Public Relations", desc:"Promotional and PR tactics for international audiences.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-International-Sales-Promotions-Public-Relations-Presentation/"},
-      {title:"International Finance & Pricing Implications", desc:"How exchange rates and finance shape global pricing.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-International-Finance-Pricing-Implications-Presentation/"},
-      {title:"The Price of Going Global", desc:"Cost and pricing challenges of international expansion.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-The-Price-of-Going-Global-Presentation/"},
-      {title:"Apple vs. Samsung: Smartphone Supremacy", desc:"A competitive case study of two global technology rivals.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Apple-vs-Samsung-The-Battle-for-Smartphone-Supremacy-Presentation/"},
-      {title:"Samsung: Strategic, Tactical & Operational Challenges", desc:"A case analysis of Samsung's challenges across three levels.", url:"https://joliage.github.io/MKTG-416-Samsung-Overcoming-Strategic-Tactical-Operational-Challenges-Presentation/"},
-      {title:"Domino's Pizza: Served Glocally", desc:"A case study in balancing global scale with local taste.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Domino-s-Pizza-Served-Glocally-Presentation/"},
-      {title:"Banana Republic in the UK", desc:"A market-entry case study in the United Kingdom.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Banana-Republic-in-the-UK-Presentation/"},
-      {title:"Tesla in India — Market Entry Plan (Final Project)", desc:"A capstone market-entry strategy for Tesla entering India.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Market-Entry-Plan-for-Tesla-in-India-Final-Project/"}
+      {title:"Country Selection & Entry Strategies", desc:"Choosing target markets and the right mode of entry.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Country-Selection-Entry-Strategies-Presentation/", skills:["Go-to-Market Strategy","Market Entry"]},
+      {title:"Market Research in the International Environment", desc:"Designing and conducting market research across borders.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Market-Research-in-the-International-Environment-Presentation/", skills:["Data Analysis"]},
+      {title:"Segmentation in an International Context", desc:"Segmenting and targeting customers across countries.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Markets-Segmentation-in-an-International-Context-Presentation/", skills:["Data Analysis"]},
+      {title:"International Positioning", desc:"Positioning brands for diverse global audiences.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-International-Positioning-Presentation/", skills:["Brand Management"]},
+      {title:"Marketing Channel Management", desc:"Designing and managing global distribution channels.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-International-Marketing-Channel-Management-Presentation/", skills:["Supply Chain & Distribution"]},
+      {title:"Distribution, Exporting & Retailing", desc:"Export operations and international retail strategy.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-International-Distribution-Exporting-Retailing-Presentation/", skills:["Supply Chain & Distribution"]},
+      {title:"Standardize or Adapt?", desc:"The core tension between global standardization and local adaptation.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Standardize-or-Adapt--Presentation/", skills:["Brand Management"]},
+      {title:"Globally Integrated Marketing Communications", desc:"Coordinating promotion and messaging across markets.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Globally-Integrated-Marketing-Communications-Presentation/", skills:["Marketing Communications"]},
+      {title:"Sales Promotions & Public Relations", desc:"Promotional and PR tactics for international audiences.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-International-Sales-Promotions-Public-Relations-Presentation/", skills:["Marketing Communications"]},
+      {title:"International Finance & Pricing Implications", desc:"How exchange rates and finance shape global pricing.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-International-Finance-Pricing-Implications-Presentation/", skills:["Pricing Strategy"], disc:["Finance"]},
+      {title:"The Price of Going Global", desc:"Cost and pricing challenges of international expansion.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-The-Price-of-Going-Global-Presentation/", skills:["Pricing Strategy"]},
+      {title:"Apple vs. Samsung: Smartphone Supremacy", desc:"A competitive case study of two global technology rivals.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Apple-vs-Samsung-The-Battle-for-Smartphone-Supremacy-Presentation/", skills:["Brand Management","Competitive Analysis"]},
+      {title:"Samsung: Strategic, Tactical & Operational Challenges", desc:"A case analysis of Samsung's challenges across three levels.", url:"https://joliage.github.io/MKTG-416-Samsung-Overcoming-Strategic-Tactical-Operational-Challenges-Presentation/", skills:["Competitive Analysis"]},
+      {title:"Domino's Pizza: Served Glocally", desc:"A case study in balancing global scale with local taste.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Domino-s-Pizza-Served-Glocally-Presentation/", skills:["Brand Management"]},
+      {title:"Banana Republic in the UK", desc:"A market-entry case study in the United Kingdom.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Banana-Republic-in-the-UK-Presentation/", skills:["Market Entry"]},
+      {title:"Tesla in India — Market Entry Plan (Final Project)", desc:"A capstone market-entry strategy for Tesla entering India.", url:"https://joliage.github.io/MKTG-416-Global-Marketing-Strategy-Market-Entry-Plan-for-Tesla-in-India-Final-Project/", skills:["Go-to-Market Strategy","Market Entry","Competitive Analysis"]}
     ]
   },
   {
     id:"fire371", code:"FIRE 371", name:"Managerial Finance",
+    hue:"#F2758B", hueD:"#C0455C",
+    langs:["Python"], disc:["Finance","Computer Science","Mathematics"],
+    skills:["Financial Analysis","Financial Modeling"],
     blurb:"Core corporate finance — time value, valuation, capital budgeting, and live exam-review labs.",
     items:[
-      {title:"Homework 1 — Foundations", desc:"A foundational problem set introducing managerial finance.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Homework-1-Presentation/"},
-      {title:"The Time Value of Money — Homework 2", desc:"Present and future value across cash-flow patterns.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-The-Time-Value-of-Money-Homework-2-Presentation/"},
-      {title:"Bonds, Stocks & Returns — Homework 3", desc:"Valuing bonds and equities and measuring returns.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Bonds-Stocks-Returns-Homework-3-Presentation/"},
-      {title:"Capital Budgeting, Risk & Cost of Capital — Homework 4", desc:"Investment appraisal, risk, and the cost of capital.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Capital-Budgeting-Risk-the-Cost-of-Capital-Homework-4-Presentation/"},
-      {title:"Financial Ratio Analysis — Project 1", desc:"Assessing firm performance through financial ratios.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Financial-Ratio-Analysis-Project-1-Presentation/"},
-      {title:"Two-Stage Dividend Discount Model — Project 2", desc:"Equity valuation with multi-stage dividend growth.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Two-Stage-Dividend-Discount-Model-Project-2-Presentation/"},
+      {title:"Homework 1 — Foundations", desc:"A foundational problem set introducing managerial finance.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Homework-1-Presentation/", skills:["Quantitative Analysis"]},
+      {title:"The Time Value of Money — Homework 2", desc:"Present and future value across cash-flow patterns.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-The-Time-Value-of-Money-Homework-2-Presentation/", skills:["Quantitative Analysis"]},
+      {title:"Bonds, Stocks & Returns — Homework 3", desc:"Valuing bonds and equities and measuring returns.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Bonds-Stocks-Returns-Homework-3-Presentation/", skills:["Valuation"]},
+      {title:"Capital Budgeting, Risk & Cost of Capital — Homework 4", desc:"Investment appraisal, risk, and the cost of capital.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Capital-Budgeting-Risk-the-Cost-of-Capital-Homework-4-Presentation/", skills:["Capital Budgeting","Risk Management"]},
+      {title:"Financial Ratio Analysis — Project 1", desc:"Assessing firm performance through financial ratios.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Financial-Ratio-Analysis-Project-1-Presentation/", skills:["Data Analysis"]},
+      {title:"Two-Stage Dividend Discount Model — Project 2", desc:"Equity valuation with multi-stage dividend growth.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Two-Stage-Dividend-Discount-Model-Project-2-Presentation/", skills:["Valuation","Equity Research"]},
       {title:"Exam 1 Review — Live Finance Lab", desc:"A worked review session for the first exam.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Exam-1-Review-Live-Finance-Lab-Presentation/"},
       {title:"Exam 2 Review — Live Finance Lab", desc:"A worked review session for the second exam.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Exam-2-Review-Live-Finance-Lab-Presentation/"},
       {title:"Exam 3 Review — Live Finance Lab", desc:"A worked review session for the third exam.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Exam-3-Review-Live-Finance-Lab-Presentation/"},
-      {title:"Final Exam Review — Live Finance Lab", desc:"A comprehensive review session for the final.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Final-Exam-Review-Live-Finance-Lab-Presentation/"}
+      {title:"Final Exam Review — Live Finance Lab", desc:"A comprehensive review session for the final.", url:"https://joliage.github.io/FIRE-371-Managerial-Finance-Final-Exam-Review-Live-Finance-Lab-Presentation/", skills:["Valuation","Capital Budgeting"]}
     ]
   },
   {
     id:"is340", code:"IS 340", name:"Management Information Systems",
+    hue:"#C55BB4", hueD:"#93348A",
+    langs:[], disc:["Information Systems","Computer Science"],
+    skills:["Business Technology","Digital Transformation"],
     blurb:"The role of information systems in business — strategy, infrastructure, data, security, and digital transformation.",
     items:[
       {title:"Management Information Systems", desc:"How information systems support and transform business operations.", url:"https://joliage.github.io/IS-340-Management-Information-Systems-Presentation/"},
-      {title:"Achieving Competitive Advantage with Information Systems", desc:"Using information systems strategically to build lasting competitive advantage.", url:"https://joliage.github.io/IS-340-MIS-Achieving-Competitive-Advantage-with-Information-Systems-Presentation/"},
-      {title:"Ethical & Social Issues in Information Systems", desc:"Privacy, accountability, and the social impact of information technology.", url:"https://joliage.github.io/IS-340-Management-Information-Systems-Ethical-Social-Issues-in-Information-Systems-Presentation/"},
-      {title:"IT Infrastructure: Hardware & Software", desc:"The hardware and software foundations that run the modern enterprise.", url:"https://joliage.github.io/IS-340-Management-Information-Systems-IT-Infrastructure-Hardware-Software-Presentation/"},
-      {title:"Foundations of Business Intelligence: Databases & Information Management", desc:"Organizing data into databases that power business intelligence.", url:"https://joliage.github.io/IS-340-MIS-Foundations-of-Business-Intelligence-Databases-Information-Management-Presentation/"},
+      {title:"Achieving Competitive Advantage with Information Systems", desc:"Using information systems strategically to build lasting competitive advantage.", url:"https://joliage.github.io/IS-340-MIS-Achieving-Competitive-Advantage-with-Information-Systems-Presentation/", skills:["IT Strategy","Competitive Analysis"]},
+      {title:"Ethical & Social Issues in Information Systems", desc:"Privacy, accountability, and the social impact of information technology.", url:"https://joliage.github.io/IS-340-Management-Information-Systems-Ethical-Social-Issues-in-Information-Systems-Presentation/", skills:["Data Privacy","Ethics & Compliance"]},
+      {title:"IT Infrastructure: Hardware & Software", desc:"The hardware and software foundations that run the modern enterprise.", url:"https://joliage.github.io/IS-340-Management-Information-Systems-IT-Infrastructure-Hardware-Software-Presentation/", skills:["IT Strategy"]},
+      {title:"Foundations of Business Intelligence: Databases & Information Management", desc:"Organizing data into databases that power business intelligence.", url:"https://joliage.github.io/IS-340-MIS-Foundations-of-Business-Intelligence-Databases-Information-Management-Presentation/", langs:["SQL"], skills:["Business Intelligence","Data Analysis"]},
       {title:"Telecommunications, the Internet & Wireless Technology", desc:"The networks, internet, and wireless tech that connect the firm.", url:"https://joliage.github.io/IS-340-MIS-Telecommunications-the-Internet-Wireless-Technology-Presentation/"},
-      {title:"Securing Information Systems", desc:"Protecting systems and data from threats, breaches, and downtime.", url:"https://joliage.github.io/IS-340-Management-Information-Systems-Securing-Information-Systems-Presentation/"},
-      {title:"Achieving Operational Excellence & Customer Intimacy", desc:"Enterprise applications — ERP, SCM, and CRM — that streamline the business.", url:"https://joliage.github.io/IS-340-Management-Information-System-Achieving-Operational-Excellence-Customer-Intimacy-Presentation/"},
-      {title:"E-commerce: Digital Markets, Digital Goods", desc:"How digital markets and goods reshape business models and value.", url:"https://joliage.github.io/IS-340-Management-Information-Systems-E-commerce-Digital-Markets-Digital-Goods-Presentation/"},
-      {title:"Improving Decision Making & Managing Artificial Intelligence", desc:"Data-driven decisions and the growing role of AI in business.", url:"https://joliage.github.io/IS-340-MIS-Improving-Decision-Making-Managing-Artificial-Intelligence-Presentation/"},
-      {title:"Making the Business Case for Information Systems & Managing Projects", desc:"Justifying IS investments and managing projects to deliver value.", url:"https://joliage.github.io/IS-340-MIS-Making-the-Business-Case-for-Information-Systems-Managing-Projects-Presentation/"}
+      {title:"Securing Information Systems", desc:"Protecting systems and data from threats, breaches, and downtime.", url:"https://joliage.github.io/IS-340-Management-Information-Systems-Securing-Information-Systems-Presentation/", skills:["Cybersecurity","Risk Management"]},
+      {title:"Achieving Operational Excellence & Customer Intimacy", desc:"Enterprise applications — ERP, SCM, and CRM — that streamline the business.", url:"https://joliage.github.io/IS-340-Management-Information-System-Achieving-Operational-Excellence-Customer-Intimacy-Presentation/", skills:["Enterprise Systems","Supply Chain & Distribution"]},
+      {title:"E-commerce: Digital Markets, Digital Goods", desc:"How digital markets and goods reshape business models and value.", url:"https://joliage.github.io/IS-340-Management-Information-Systems-E-commerce-Digital-Markets-Digital-Goods-Presentation/", skills:["E-commerce"]},
+      {title:"Improving Decision Making & Managing Artificial Intelligence", desc:"Data-driven decisions and the growing role of AI in business.", url:"https://joliage.github.io/IS-340-MIS-Improving-Decision-Making-Managing-Artificial-Intelligence-Presentation/", skills:["Artificial Intelligence","Decision-Making"]},
+      {title:"Making the Business Case for Information Systems & Managing Projects", desc:"Justifying IS investments and managing projects to deliver value.", url:"https://joliage.github.io/IS-340-MIS-Making-the-Business-Case-for-Information-Systems-Managing-Projects-Presentation/", skills:["Project Management","Business Analysis"]}
     ]
   },
   {
     id:"mgmt365", code:"MGMT 365", name:"Organizational Behavior",
+    hue:"#9E3A5C", hueD:"#75213F",
+    langs:[], disc:["Management","Computer Science"],
+    skills:["Organizational Development"],
     blurb:"Individual, group, and structural behavior in organizations — performance, commitment, satisfaction, and ethics.",
     items:[
       {title:"Organizational Behavior", desc:"Individual, group, and structural behavior within organizations.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Presentation/"},
       {title:"What Is Organizational Behavior?", desc:"The integrative model of OB and why behavior at work matters.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-What-Is-Organizational-Behavior-Presentation/"},
-      {title:"Job Performance", desc:"What job performance is, its components, and how it's measured.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Job-Performance-Presentation/"},
-      {title:"Organizational Commitment", desc:"Why employees stay — affective, continuance, and normative commitment.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Organizational-Commitment-Presentation/"},
-      {title:"Job Satisfaction", desc:"What makes people satisfied at work and how it drives performance.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Job-Satisfaction-Presentation/"},
+      {title:"Job Performance", desc:"What job performance is, its components, and how it's measured.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Job-Performance-Presentation/", skills:["Performance Management"]},
+      {title:"Organizational Commitment", desc:"Why employees stay — affective, continuance, and normative commitment.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Organizational-Commitment-Presentation/", skills:["Employee Engagement"]},
+      {title:"Job Satisfaction", desc:"What makes people satisfied at work and how it drives performance.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Job-Satisfaction-Presentation/", skills:["Employee Engagement"]},
       {title:"Stress", desc:"Sources of workplace stress and healthy strategies for coping.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Stress-Presentation/"},
-      {title:"Trust, Justice & Ethics", desc:"Building trust and fairness and making ethical decisions at work.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Trust-Justice-Ethics-Presentation/"},
-      {title:"Learning & Decision Making", desc:"How people learn on the job and the biases that shape decisions.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Learning-and-Decision-Making-Presentation/"}
+      {title:"Motivation", desc:"What energizes effort at work — expectancy, goal-setting, and equity.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Motivation-Presentation/", skills:["Employee Engagement"]},
+      {title:"Trust, Justice & Ethics", desc:"Building trust and fairness and making ethical decisions at work.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Trust-Justice-Ethics-Presentation/", skills:["Ethics & Compliance"]},
+      {title:"Learning & Decision Making", desc:"How people learn on the job and the biases that shape decisions.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Learning-and-Decision-Making-Presentation/", skills:["Decision-Making"]},
+      {title:"Personality & Cultural Values", desc:"The Big Five traits and cultural values that shape behavior at work.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Personality-Cultural-Values-Presentation/", skills:["Cross-Cultural Communication"]},
+      {title:"Ability", desc:"Cognitive, emotional, and physical abilities and how they drive performance.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Ability-Presentation/"},
+      {title:"Teams: Characteristics & Diversity", desc:"Team types, roles, and how diversity shapes team effectiveness.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Teams-Characteristics-Diversity-Presentation/", skills:["Team Management"]},
+      {title:"Teams: Processes & Communication", desc:"How teams coordinate, make decisions, and communicate effectively.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Teams-Processes-Communication-Presentation/", skills:["Team Management"]},
+      {title:"Leadership: Power & Negotiation", desc:"Sources of power, influence tactics, and negotiating outcomes.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Leadership-Power-Negotiation-Presentation/", skills:["Leadership","Negotiation"]},
+      {title:"Leadership: Styles & Behaviors", desc:"Leader decision-making styles and day-to-day leadership behaviors.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Leadership-Styles-Behaviors-Presentation/", skills:["Leadership"]},
+      {title:"Organizational Structure", desc:"How work is divided and coordinated across the organization.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Organizational-Structure-Presentation/"},
+      {title:"Organizational Culture", desc:"The shared values and norms that define how an organization operates.", url:"https://joliage.github.io/MGMT-365-Organizational-Behavior-Organizational-Culture-Presentation/"}
     ]
   },
   {
     id:"econ206", code:"ECON 206", name:"Principles of Microeconomics",
+    hue:"#C3A9B6", hueD:"#6E4258",
+    langs:[], disc:["Economics","Computer Science","Mathematics"],
+    skills:["Economic Analysis","Data Analysis"],
     blurb:"The foundations of microeconomics — supply and demand, prices, and how firms and consumers behave.",
     items:[
       {title:"Principles of Microeconomics", desc:"Core microeconomic theory: markets, prices, and firm behavior.", url:"https://joliage.github.io/ECON-206-Principles-of-Microeconomics-Presentation/"}
@@ -427,43 +726,121 @@ const COURSES = [
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function el(tag, attrs, ...kids){
   const n = document.createElement(tag);
   for(const k in attrs){
     if(k === "class") n.className = attrs[k];
     else if(k === "text") n.textContent = attrs[k];
     else if(k === "html") n.innerHTML = attrs[k];
+    else if(k === "style") n.setAttribute("style", attrs[k]);
     else n.setAttribute(k, attrs[k]);
   }
   kids.flat().forEach(c => c && n.appendChild(typeof c === "string" ? document.createTextNode(c) : c));
   return n;
 }
+function useSVG(symbol, cls){
+  const s = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  s.setAttribute("class", cls); s.setAttribute("aria-hidden","true");
+  const u = document.createElementNS("http://www.w3.org/2000/svg","use");
+  u.setAttribute("href","#"+symbol); s.appendChild(u); return s;
+}
+const uniq = a => [...new Set(a)];
 
-/* ---------- derived stats ---------- */
-const ALL_ITEMS = COURSES.flatMap(c => c.items.map(i => ({...i, courseCode: i.code || c.code})));
+/* ---------- tag resolution (inheritance) ---------- */
+function itemTags(course, item){
+  return {
+    langs: uniq([...GLOBAL_LANGS, ...(course.langs||[]), ...(item.langs||[])]),
+    disc:  uniq([...(course.disc||[]), ...(item.disc||[])]),
+    skills:uniq([...GLOBAL_SKILLS, ...(course.skills||[]), ...(item.skills||[])])
+  };
+}
+
+/* ---------- derived stats + tag universes ---------- */
+const ALL_ITEMS = COURSES.flatMap(c => c.items.map(i => ({...i, courseCode: i.code || c.code, tags: itemTags(c,i)})));
 const TOTAL = ALL_ITEMS.length;
-const N_COURSES = COURSES.reduce((a,c)=> a + (c.code ? 1 : c.items.length), 0); // singletons count individually
+const N_COURSES = COURSES.length;
 const SUBJECTS = new Set(ALL_ITEMS.map(i => (i.courseCode||"").split(" ")[0])).size;
 
-/* ---------- masthead ledger + footer ---------- */
+const LANG_ORDER = ["JavaScript","HTML","CSS","Python","SQL"];
+const ALL_LANGS  = uniq(ALL_ITEMS.flatMap(i => i.tags.langs))
+  .sort((a,b) => (LANG_ORDER.indexOf(a)+99*(LANG_ORDER.indexOf(a)<0)) - (LANG_ORDER.indexOf(b)+99*(LANG_ORDER.indexOf(b)<0)) || a.localeCompare(b));
+const ALL_DISC   = uniq(ALL_ITEMS.flatMap(i => i.tags.disc)).sort();
+const ALL_SKILLS = uniq(ALL_ITEMS.flatMap(i => i.tags.skills)).sort();
+
+/* ---------- ticker ---------- */
+(function buildTicker(){
+  const words = COURSES.map(c => c.name.toUpperCase());
+  words.push(TOTAL + " INTERACTIVE PROJECTS", "DESIGNED & CODED BY HAND");
+  const seq = words.map(w => "<b>♥</b>" + w).join("") + "<b>♥</b>";
+  $("#tickerTrack").innerHTML = "<span>" + seq + "</span><span aria-hidden='true'>" + seq + "</span>";
+})();
+
+/* ---------- swing-tag stats ---------- */
+function tag(target, label, suffix){
+  const num = el("div",{class:"tag-num","data-target":target,"data-suffix":suffix||"",text:(reduceMotion?target:0)+(suffix||"")});
+  return el("div",{class:"tag"}, num, el("div",{class:"tag-lab",text:label}));
+}
 $("#ledger").append(
-  el("div",{class:"ledger-cell"}, el("div",{class:"ledger-num",text:String(TOTAL)}), el("div",{class:"ledger-lab",text:"Presentations"})),
-  el("div",{class:"ledger-cell"}, el("div",{class:"ledger-num",text:String(N_COURSES)}), el("div",{class:"ledger-lab",text:"Courses"})),
-  el("div",{class:"ledger-cell"}, el("div",{class:"ledger-num",text:String(SUBJECTS)}), el("div",{class:"ledger-lab",text:"Subjects"})),
-  el("div",{class:"ledger-cell"}, el("div",{class:"ledger-num",text:"100%"}), el("div",{class:"ledger-lab",text:"Interactive"}))
+  tag(TOTAL,"Presentations"),
+  tag(N_COURSES,"Courses"),
+  tag(SUBJECTS,"Subjects"),
+  tag(100,"Interactive","%")
 );
 $("#search").placeholder = "Search " + TOTAL + " presentations…";
 $("#footStats").textContent = TOTAL + " presentations · " + N_COURSES + " courses · " + (new Date().getFullYear());
 
-/* ---------- build chips ---------- */
+if(!reduceMotion){
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  document.querySelectorAll(".tag-num").forEach(n => {
+    const target = +n.dataset.target, suf = n.dataset.suffix, t0 = performance.now();
+    (function tick(t){
+      const p = Math.min((t - t0)/950, 1);
+      n.textContent = Math.round(ease(p)*target) + suf;
+      if(p < 1) requestAnimationFrame(tick);
+    })(t0);
+  });
+}
+
+/* ---------- filter state ---------- */
+let activeCourse = "all";
+let query = "";
+const sel = { langs:new Set(), disc:new Set(), skills:new Set() };
+
+/* ---------- course chips ---------- */
 const chipsBox = $("#chips");
-const chipDefs = [{id:"all", label:"All"}].concat(
-  COURSES.map(c => ({id:c.id, label: c.code || "Other"}))
-);
+const chipDefs = [{id:"all", label:"All"}].concat(COURSES.map(c => ({id:c.id, label:c.code})));
 chipDefs.forEach((c,i) => {
   const b = el("button",{class:"chip",type:"button","data-id":c.id,"aria-pressed": i===0 ? "true":"false", text:c.label});
   b.addEventListener("click", () => setCourse(c.id, true));
   chipsBox.appendChild(b);
+});
+
+/* ---------- filter panel chips ---------- */
+function buildFilterChips(list, holder, set){
+  list.forEach(v => {
+    const b = el("button",{class:"chip",type:"button","aria-pressed":"false", text:v});
+    b.addEventListener("click", () => {
+      if(set.has(v)){ set.delete(v); b.setAttribute("aria-pressed","false"); }
+      else { set.add(v); b.setAttribute("aria-pressed","true"); }
+      applyFilter();
+    });
+    holder.appendChild(b);
+  });
+}
+buildFilterChips(ALL_LANGS,  $("#langChips"),  sel.langs);
+buildFilterChips(ALL_DISC,   $("#discChips"),  sel.disc);
+buildFilterChips(ALL_SKILLS, $("#skillChips"), sel.skills);
+
+const fbtn = $("#fbtn"), fpanel = $("#fpanel"), fbadge = $("#fbadge");
+fbtn.addEventListener("click", () => {
+  const open = fpanel.classList.toggle("open");
+  fbtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+$("#fclear").addEventListener("click", () => {
+  sel.langs.clear(); sel.disc.clear(); sel.skills.clear();
+  fpanel.querySelectorAll('.chip[aria-pressed="true"]').forEach(c => c.setAttribute("aria-pressed","false"));
+  applyFilter();
 });
 
 /* ---------- build sections + cards ---------- */
@@ -472,7 +849,8 @@ const empty = $("#empty");
 COURSES.forEach(course => {
   const head = el("header",{class:"course-head"});
   const idRow = el("div",{class:"course-id"});
-  if(course.code) idRow.appendChild(el("span",{class:"course-code mono",text:course.code}));
+  idRow.appendChild(useSVG("bow","course-bow"));
+  idRow.appendChild(el("span",{class:"course-code mono",text:course.code}));
   idRow.appendChild(el("h2",{class:"course-name",text:course.name}));
   head.append(
     idRow,
@@ -481,25 +859,49 @@ COURSES.forEach(course => {
   );
 
   const grid = el("div",{class:"grid"});
-  course.items.forEach(item => {
+  course.items.forEach((item, i) => {
     const code = item.code || course.code;
-    const card = el("a",{class:"card", href:item.url, target:"_blank", rel:"noopener","data-course":course.id});
-    card.dataset.text = (item.title + " " + item.desc + " " + code).toLowerCase();
+    const t = itemTags(course, item);
+    const card = el("a",{class:"card", href:item.url, target:"_blank", rel:"noopener",
+      "data-course":course.id, style:"--d:" + (i % 9) * 40 + "ms"});
+    card.dataset.text = (item.title + " " + item.desc + " " + code + " " +
+      t.langs.join(" ") + " " + t.disc.join(" ") + " " + t.skills.join(" ")).toLowerCase();
+    card.dataset.langs = t.langs.join("|");
+    card.dataset.disc = t.disc.join("|");
+    card.dataset.skills = t.skills.join("|");
+    card.appendChild(useSVG("bow","card-bow"));
     card.append(
       el("span",{class:"card-code mono",text:code}),
       el("h3",{class:"card-title",text:item.title}),
       el("p",{class:"card-desc",text:item.desc}),
-      el("span",{class:"card-cta mono"}, "View presentation ", el("i",{html:"&rarr;"}))
+      el("span",{class:"card-cta mono"}, el("em",{html:"&hearts;"}), " Open project ", el("i",{html:"&rarr;"}))
     );
     grid.appendChild(card);
   });
 
-  index.insertBefore(el("section",{class:"course","data-course":course.id, id:"c-"+course.id}, head, grid), empty);
+  index.insertBefore(
+    el("section",{class:"course","data-course":course.id, id:"c-"+course.id,
+      style:"--hue:"+course.hue+";--hueD:"+course.hueD}, head, grid),
+    empty
+  );
 });
 
+/* ---------- scroll reveal ---------- */
+if(reduceMotion){
+  document.querySelectorAll(".card").forEach(c => c.classList.add("in"));
+}else{
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {rootMargin:"0px 0px -8% 0px", threshold:.06});
+  document.querySelectorAll(".card").forEach(c => io.observe(c));
+}
+
 /* ---------- filtering ---------- */
-let activeCourse = "all";
-let query = "";
+function setMatch(cardList, set){
+  if(set.size === 0) return true;
+  for(const v of set) if(cardList.includes(v)) return true;
+  return false;
+}
 
 function applyFilter(){
   let shown = 0;
@@ -509,7 +911,10 @@ function applyFilter(){
     sec.querySelectorAll(".card").forEach(card => {
       const okCourse = activeCourse === "all" || card.dataset.course === activeCourse;
       const okText = !query || card.dataset.text.includes(query);
-      const vis = okCourse && okText;
+      const okLang = setMatch(card.dataset.langs.split("|"), sel.langs);
+      const okDisc = setMatch(card.dataset.disc.split("|"), sel.disc);
+      const okSkill = setMatch(card.dataset.skills.split("|"), sel.skills);
+      const vis = okCourse && okText && okLang && okDisc && okSkill;
       card.classList.toggle("is-hidden", !vis);
       if(vis){ visibleInSec++; shown++; }
     });
@@ -518,19 +923,25 @@ function applyFilter(){
     if(cnt) cnt.textContent = visibleInSec + (visibleInSec === 1 ? " ENTRY" : " ENTRIES");
   });
   empty.classList.toggle("show", shown === 0);
-  if(shown === 0) $("#emptyQ").textContent = query || activeCourse;
+  const nActive = sel.langs.size + sel.disc.size + sel.skills.size;
+  fbadge.textContent = nActive;
+  fbadge.classList.toggle("on", nActive > 0);
+  $("#fcount").textContent = "Showing " + shown + " of " + TOTAL + " projects";
+  if(shown === 0){
+    $("#emptyQ").textContent = query ? "“" + query + "”" : "your filters";
+  }
 }
 
 function setCourse(id, scroll){
   activeCourse = id;
-  document.querySelectorAll(".chip").forEach(c =>
+  document.querySelectorAll("#chips .chip").forEach(c =>
     c.setAttribute("aria-pressed", c.dataset.id === id ? "true" : "false"));
   applyFilter();
   if(scroll && id !== "all"){
     const sec = $("#c-"+id);
     if(sec && !sec.classList.contains("is-hidden")){
-      const y = sec.getBoundingClientRect().top + window.scrollY - 116;
-      window.scrollTo({top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth"});
+      const y = sec.getBoundingClientRect().top + window.scrollY - 146;
+      window.scrollTo({top:y, behavior: reduceMotion ? "auto":"smooth"});
     }
   }
 }
@@ -551,8 +962,40 @@ $("#clearBtn").addEventListener("click", () => {
 $("#resetBtn").addEventListener("click", () => {
   searchInput.value = ""; query = "";
   searchWrap.classList.remove("has-text");
+  sel.langs.clear(); sel.disc.clear(); sel.skills.clear();
+  fpanel.querySelectorAll('.chip[aria-pressed="true"]').forEach(c => c.setAttribute("aria-pressed","false"));
   setCourse("all", false);
 });
+
+/* ---------- pick one for me ---------- */
+$("#surprise").addEventListener("click", () => {
+  const pick = ALL_ITEMS[Math.floor(Math.random() * ALL_ITEMS.length)];
+  window.open(pick.url, "_blank", "noopener");
+});
+
+/* ---------- click hearts ---------- */
+if(!reduceMotion){
+  addEventListener("pointerdown", e => {
+    if(document.querySelectorAll(".clickheart").length > 14) return;
+    const h = document.createElement("span");
+    h.className = "clickheart"; h.textContent = "♥";
+    h.style.left = e.clientX + "px"; h.style.top = e.clientY + "px";
+    document.body.appendChild(h);
+    h.addEventListener("animationend", () => h.remove());
+  }, {passive:true});
+}
+
+/* ---------- back to top ---------- */
+const toTop = $("#toTop");
+let ticking = false;
+addEventListener("scroll", () => {
+  if(ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    toTop.classList.toggle("show", scrollY > 640);
+    ticking = false;
+  });
+}, {passive:true});
+toTop.addEventListener("click", () => scrollTo({top:0, behavior: reduceMotion ? "auto":"smooth"}));
 
 applyFilter();
 </script>
